@@ -9,7 +9,10 @@ body.oneredditaday-hidden {
   left: 50%;
   transform: translate(-50%, 0);
   z-index: 2147483647;
-  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
   background: #ffffff;
   border: 2px solid #ff4500;
   border-radius: 4px;
@@ -17,6 +20,20 @@ body.oneredditaday-hidden {
   font: 13px/1.4 verdana, arial, helvetica, sans-serif;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   animation: oneredditaday-toast-in 0.35s ease-out;
+}
+
+.oneredditaday-toast-dismiss {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #878a8c;
+  font: 20px/1 verdana, arial, helvetica, sans-serif;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.oneredditaday-toast-dismiss:hover {
+  color: #1a1a1b;
 }
 
 @keyframes oneredditaday-toast-in {

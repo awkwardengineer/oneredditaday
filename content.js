@@ -133,6 +133,13 @@
     });
   }
 
+  function dismissToast(toast, timerId) {
+    if (timerId) {
+      clearTimeout(timerId);
+    }
+    toast.remove();
+  }
+
   function showToast(visits) {
     const existing = document.getElementById("oneredditaday-toast");
     if (existing) {
@@ -141,10 +148,22 @@
 
     const toast = document.createElement("div");
     toast.id = "oneredditaday-toast";
-    toast.textContent = `Cached view — visit #${visits} today`;
+
+    const message = document.createElement("span");
+    message.className = "oneredditaday-toast-message";
+    message.textContent = `Cached view — visit #${visits} today`;
+
+    const dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.className = "oneredditaday-toast-dismiss";
+    dismiss.setAttribute("aria-label", "Dismiss notification");
+    dismiss.textContent = "×";
+
+    toast.append(message, dismiss);
     document.body.appendChild(toast);
 
-    setTimeout(() => toast.remove(), TOAST_VISIBLE_MS);
+    const timerId = setTimeout(() => dismissToast(toast, null), TOAST_VISIBLE_MS);
+    dismiss.addEventListener("click", () => dismissToast(toast, timerId));
   }
 
   async function saveEntry(entry) {
