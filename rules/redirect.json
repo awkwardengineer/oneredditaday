@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": { "scheme": "https", "host": "old.reddit.com" }
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://((www|new|sh|np|amp)\\.reddit\\.com|reddit\\.com)/",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://old.reddit.com/r/\\1"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://old\\.reddit\\.com/r/([^/]+)/(new|hot|top|rising|controversial|gilded)/?$",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

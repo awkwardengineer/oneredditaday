@@ -1,0 +1,32 @@
+html.oneredditaday-loading body,
+body.oneredditaday-hidden {
+  visibility: hidden !important;
+}
+
+#oneredditaday-toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 2147483647;
+  padding: 10px 16px;
+  background: #ffffff;
+  border: 2px solid #ff4500;
+  border-radius: 4px;
+  color: #1a1a1b;
+  font: 13px/1.4 verdana, arial, helvetica, sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  animation: oneredditaday-toast-in 0.35s ease-out;
+}
+
+@keyframes oneredditaday-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
