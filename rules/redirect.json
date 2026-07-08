@@ -9,7 +9,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://((www|new|sh|np|amp)\\.reddit\\.com|reddit\\.com)/",
+      "regexFilter": "^https://((www|new|sh|np|amp)\\.reddit\\.com|reddit\\.com)(?:/($|r/.*|gallery/.*))?$",
       "resourceTypes": ["main_frame"]
     }
   },
