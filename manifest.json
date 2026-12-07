@@ -3,7 +3,7 @@
   "name": "One Reddit A Day",
   "version": "1.0.0",
   "description": "Redirects to old.reddit and serves cached listing pages for the day to reduce fresh-content dopamine hits.",
-  "permissions": ["declarativeNetRequest", "alarms", "storage", "scripting"],
+  "permissions": ["declarativeNetRequest", "alarms", "scripting"],
   "host_permissions": ["*://*.reddit.com/*"],
   "background": {
     "service_worker": "background.js",
